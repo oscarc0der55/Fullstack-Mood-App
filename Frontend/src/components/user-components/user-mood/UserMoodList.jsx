@@ -4,6 +4,7 @@ import {
   getMoods,
   updateMood,
 } from "../../../connection/mood-connection/MoodConnection";
+import UserDashboard from "../UserDashboard";
 import "./UserMoodStyle.css";
 
 function formatCreationDate(value) {
@@ -75,6 +76,31 @@ export default function UserMoodList() {
     : "--";
 
   const recentScores = sortedMoods.slice(0, 7).reverse();
+  const metrics = [
+    { label: "Total check-ins", value: moods.length, tone: "coral" },
+    { label: "Average mood", value: `${averageScore} / 10`, tone: "teal" },
+    {
+      label: "Most recent",
+      value: sortedMoods.length
+        ? formatCreationDate(sortedMoods[0].creationDate)
+        : "--",
+      tone: "gold",
+      valueClassName: "mood-metric__date",
+    },
+  ];
+  const trend = recentScores.length
+    ? {
+        title: "Mood trend",
+        scale: "1 low · 10 high",
+        entries: recentScores,
+        getKey: (mood) => mood.moodId,
+        getScore: (mood) =>
+          Math.min(10, Math.max(0, Number(mood.status) || 0)),
+        getLabel: (_mood, score) => score,
+        getTitle: (mood, score) =>
+          `${score} out of 10, ${formatCreationDate(mood.creationDate)}`,
+      }
+    : null;
 
   function handleEditMood(mood) {
     setEditingId(mood.moodId);
@@ -277,112 +303,18 @@ export default function UserMoodList() {
   }
 
   return (
-    <section
-      className="uml mood-dashboard"
-      aria-labelledby="mood-dashboard-title"
-    >
-      <div className="uml-container">
-        <span className="mood-dashboard__count">{moods.length} entries</span>
-
-        <div className="mood-dashboard__overview">
-          <div className="mood-dashboard__metrics" aria-label="Mood summary">
-            <article className="mood-metric mood-metric--coral">
-              <span className="mood-metric__label">Total check-ins</span>
-
-              <span className="mood-metric__value">{moods.length}</span>
-            </article>
-
-            <article className="mood-metric mood-metric--teal">
-              <span className="mood-metric__label">Average mood</span>
-
-              <span className="mood-metric__value">{averageScore} / 10</span>
-            </article>
-
-            <article className="mood-metric mood-metric--gold">
-              <span className="mood-metric__label">Most recent</span>
-
-              <span className="mood-metric__date">
-                {sortedMoods.length
-                  ? formatCreationDate(sortedMoods[0].creationDate)
-                  : "--"}
-              </span>
-            </article>
-          </div>
-
-          {recentScores.length > 0 && (
-            <section className="mood-trend" aria-labelledby="mood-trend-title">
-              <div className="mood-dashboard__section-heading">
-                <div>
-                  <p className="mood-dashboard__eyebrow">
-                    LAST SEVEN CHECK-INS
-                  </p>
-
-                  <h2 id="mood-trend-title">Mood trend</h2>
-                </div>
-
-                <span className="mood-trend__scale">1 low · 10 high</span>
-              </div>
-
-              <ol className="mood-trend__bars">
-                {recentScores.map((mood) => {
-                  const score = Math.min(
-                    10,
-                    Math.max(0, Number(mood.status) || 0),
-                  );
-
-                  return (
-                    <li
-                      key={mood.moodId}
-                      title={`${score} out of 10, ${formatCreationDate(
-                        mood.creationDate,
-                      )}`}
-                    >
-                      <span className="mood-trend__score">{score}</span>
-
-                      <span
-                        className="mood-trend__bar"
-                        style={{
-                          height: `${Math.max(score * 10, 8)}%`,
-                        }}
-                      />
-
-                      <span className="mood-trend__date">
-                        {new Date(mood.creationDate).toLocaleDateString(
-                          undefined,
-                          {
-                            month: "short",
-                            day: "numeric",
-                          },
-                        )}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          )}
-        </div>
-
-        <section className="mood-history" aria-labelledby="mood-history-title">
-          <div className="mood-dashboard__section-heading">
-            <div>
-              <p className="mood-dashboard__eyebrow">YOUR JOURNAL</p>
-
-              <h2 id="mood-history-title">Recent entries</h2>
-            </div>
-          </div>
-
-          {error && (
-            <p
-              className="mood-dashboard__message mood-dashboard__message--error"
-              role="alert"
-            >
-              {error}
-            </p>
-          )}
-          {moodHistory}
-        </section>
-      </div>
-    </section>
+    <UserDashboard
+      variant="mood"
+      rootClassName="uml mood-dashboard"
+      contentClassName="uml-container"
+      dashboardId="mood-dashboard-title"
+      historyId="mood-history-title"
+      count={moods.length}
+      metricsLabel="Mood summary"
+      metrics={metrics}
+      trend={trend}
+      error={error}
+      history={moodHistory}
+    />
   );
 }

@@ -4,6 +4,7 @@ import {
   getWellness,
   updateWellness,
 } from "../../../connection/wellness-connection/WellnessConnection";
+import UserDashboard from "../UserDashboard";
 import "./UserWellnessStyle.css";
 
 function formatCreationDate(value) {
@@ -77,6 +78,35 @@ export default function UserWellnessList() {
     Average: 6,
     Good: 9,
   };
+  const metrics = [
+    { label: "Total entries", value: wellness.length, tone: "teal" },
+    {
+      label: "Latest activity",
+      value: latestEntry?.activity || "--",
+      tone: "gold",
+      valueClassName: "wellness-metric__activity",
+    },
+    {
+      label: "Most recent",
+      value: latestEntry ? formatCreationDate(latestEntry.creationDate) : "--",
+      tone: "coral",
+      valueClassName: "wellness-metric__date",
+    },
+  ];
+  const trend = recentWellness.length
+    ? {
+        title: "Wellness trend",
+        scale: "Bad · Average · Good",
+        entries: recentWellness,
+        getKey: (entry) => entry.wellnessId,
+        getScore: (entry) => sleepQualityScore[entry.sleepQuality] || 0,
+        getLabel: (entry) => entry.sleepQuality || "-",
+        getTitle: (entry) =>
+          `${entry.sleepQuality || "Not recorded"}, ${formatCreationDate(
+            entry.creationDate,
+          )}`,
+      }
+    : null;
 
   function handleEditWellness(entry) {
     setEditingId(entry.wellnessId);
@@ -307,122 +337,17 @@ export default function UserWellnessList() {
   }
 
   return (
-    <section
-      className="uwl-container"
-    >
-      <div className="uwl wellness-dashboard"
-      aria-labelledby="wellness-dashboard-title">
-        <span className="wellness-dashboard__count">
-          {wellness.length} entries
-        </span>
-
-        <div className="wellness-dashboard__metrics">
-          <article className="wellness-metric wellness-metric--teal">
-            <span className="wellness-metric__label">Total entries</span>
-
-            <span className="wellness-metric__value">{wellness.length}</span>
-          </article>
-
-          <article className="wellness-metric wellness-metric--gold">
-            <span className="wellness-metric__label">Latest activity</span>
-
-            <span className="wellness-metric__value wellness-metric__activity">
-              {latestEntry?.activity || "--"}
-            </span>
-          </article>
-
-          <article className="wellness-metric wellness-metric--coral">
-            <span className="wellness-metric__label">Most recent</span>
-
-            <span className="wellness-metric__date">
-              {latestEntry
-                ? formatCreationDate(latestEntry.creationDate)
-                : "--"}
-            </span>
-          </article>
-        </div>
-
-        {recentWellness.length > 0 && (
-          <section
-            className="wellness-trend"
-            aria-labelledby="wellness-trend-title"
-          >
-            <div className="wellness-dashboard__section-heading">
-              <div>
-                <p className="wellness-dashboard__eyebrow">
-                  LAST SEVEN CHECK-INS
-                </p>
-
-                <h2 id="wellness-trend-title">Wellness trend</h2>
-              </div>
-
-              <span className="wellness-trend__scale">
-                Bad · Average · Good
-              </span>
-            </div>
-
-            <ol className="wellness-trend__bars">
-              {recentWellness.map((entry) => {
-                const score = sleepQualityScore[entry.sleepQuality] || 0;
-
-                return (
-                  <li
-                    key={entry.wellnessId}
-                    title={`${entry.sleepQuality || "Not recorded"}, ${formatCreationDate(
-                      entry.creationDate,
-                    )}`}
-                  >
-                    <span className="wellness-trend__score">
-                      {entry.sleepQuality || "-"}
-                    </span>
-
-                    <span
-                      className="wellness-trend__bar"
-                      style={{
-                        height: `${Math.max(score * 10, 8)}%`,
-                      }}
-                    />
-
-                    <span className="wellness-trend__date">
-                      {new Date(entry.creationDate).toLocaleDateString(
-                        undefined,
-                        {
-                          month: "short",
-                          day: "numeric",
-                        },
-                      )}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        )}
-
-        <section
-          className="wellness-history"
-          aria-labelledby="wellness-history-title"
-        >
-          <div className="wellness-dashboard__section-heading">
-            <div>
-              <p className="wellness-dashboard__eyebrow">YOUR JOURNAL</p>
-
-              <h2 id="wellness-history-title">Recent entries</h2>
-            </div>
-          </div>
-
-          {error && (
-            <p
-              className="wellness-dashboard__message wellness-dashboard__message--error"
-              role="alert"
-            >
-              {error}
-            </p>
-          )}
-
-          {wellnessHistory}
-        </section>
-      </div>
-    </section>
+    <UserDashboard
+      variant="wellness"
+      rootClassName="uwl-container"
+      contentClassName="uwl wellness-dashboard"
+      dashboardId="wellness-dashboard-title"
+      historyId="wellness-history-title"
+      count={wellness.length}
+      metrics={metrics}
+      trend={trend}
+      error={error}
+      history={wellnessHistory}
+    />
   );
 }
