@@ -37,7 +37,7 @@ export default function AdminRoute({ children }) {
   }
 
   if (status === 'unauthorized') {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
 
   if (status === 'forbidden') {

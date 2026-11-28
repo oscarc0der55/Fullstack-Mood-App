@@ -6,6 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>858cf4bf-c99f-4aac-879c-7aed988251b2</UserSecretsId>
   </PropertyGroup>
+	
+	<ItemGroup>
+		<Compile Remove="MoodAppBE.Tests\**\*.cs" />
+	</ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.11" />

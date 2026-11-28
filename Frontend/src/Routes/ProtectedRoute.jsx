@@ -1,25 +1,19 @@
-import {useState, useEffect} from 'react';
-import {checkAuth} from '../connection/AuthConnection';
-import {Navigate} from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../context/UseAuth';
 
 export default function ProtectedRoute({children}) {
-    const [isAuthenticated, setIsAuthenticated] = useState(null);
-    useEffect(() => {
-        
-        async function verifyAuth(){
-            const auth = await checkAuth();
-            setIsAuthenticated(auth);
-        }
+    const { status } = useAuth();
 
-        verifyAuth();
-    }, []);
-
-    if (isAuthenticated === null) {
-        return <div>Loading...</div>; // or a spinner
+    if (status === 'loading') {
+        return <div>Loading...</div>;
     }
 
-    if (isAuthenticated === false){
-        return <Navigate to="/login" />;
+    if (status === 'error') {
+        return <div>Unable to verify your session. Please try again.</div>;
+    }
+
+    if (status === 'unauthenticated') {
+        return <Navigate to="/" replace />;
     }
 
     return children;

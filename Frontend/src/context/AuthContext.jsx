@@ -68,6 +68,7 @@ export function AuthProvider({ children }) {
         setUser(null);
         setStatus('unauthenticated');
     }
+    
 
     return (
         <AuthContextObject.Provider

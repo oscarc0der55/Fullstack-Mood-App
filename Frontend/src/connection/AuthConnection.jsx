@@ -18,18 +18,15 @@ export async function getCurrentUser() {
 }
 
 export async function logoutFromCookie() {
-    api.post('/api/auth/logout');
+    await api.post('/api/auth/logout');
 }
 
-export async function checkAuth() {
-    try {
-        await api.get('/manage/info');
-        return true;
-    } catch (error) {
-        if (error.response?.status === 401) {
-            return false;
-        }
-
-        throw error;
-    }
+export async function checkAuthentication() {
+  try {
+    // Checks if the user is logged in, 200 = logged in, 401 = not logged in
+    await api.get("manage/info");
+    return true;
+  } catch {
+    return false;
+  }
 }
