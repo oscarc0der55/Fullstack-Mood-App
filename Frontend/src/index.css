@@ -41,6 +41,23 @@ input {
   font: inherit;
 }
 
+.app-button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  background: #2a9d8f;
+  color: white;
+  cursor: pointer;
+}
+
+.app-button:hover {
+  background: #21867b;
+}
+
+.app-button:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
 a {
   color: inherit;
   text-decoration: none;

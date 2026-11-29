@@ -10,21 +10,21 @@ export default function UserTabs() {
     <section className="user-tabs">
       <div className="ut-container">
         <button
-          className={location.pathname === "/user-home" ? "active" : ""}
+          className={`app-button ${location.pathname === "/user-home" ? "active" : ""}`}
           onClick={() => navigate("/user-home")}
         >
           Home
         </button>
 
         <button
-          className={location.pathname === "/user-mood" ? "active" : ""}
+          className={`app-button ${location.pathname === "/user-mood" ? "active" : ""}`}
           onClick={() => navigate("/user-mood")}
         >
           Mood
         </button>
 
         <button
-          className={location.pathname === "/user-wellness" ? "active" : ""}
+          className={`app-button ${location.pathname === "/user-wellness" ? "active" : ""}`}
           onClick={() => navigate("/user-wellness")}
         >
           Wellness

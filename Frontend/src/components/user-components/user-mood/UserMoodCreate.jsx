@@ -53,7 +53,7 @@ export default function UserMoodCreate() {
                         onChange={(e) => setTroubles(e.target.value)}
                     />
 
-                    <button type="submit">
+                    <button className="umc-button" type="submit">
                         Create Mood
                     </button>
                 </form>

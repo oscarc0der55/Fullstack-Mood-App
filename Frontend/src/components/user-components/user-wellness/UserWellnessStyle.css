@@ -40,6 +40,13 @@
     border-radius: 0.25rem;
 }
 
+.uwc-button {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid transparent;
+    background: #2a9d8f;
+    color: white;
+    cursor: pointer;
+}
 /* =========================
    Dashboard
 ========================= */

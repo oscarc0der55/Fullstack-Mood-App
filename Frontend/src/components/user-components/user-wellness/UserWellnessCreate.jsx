@@ -66,7 +66,9 @@ export default function UserWellnessCreate() {
               <option value="Good">Good</option>
             </select>
 
-          <button type="submit">Create Wellness Entry</button>
+          <button className="uwc-button" type="submit">
+            Create Wellness Entry
+          </button>
         </form>
       </div>
     </div>

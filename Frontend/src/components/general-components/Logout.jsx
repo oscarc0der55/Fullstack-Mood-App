@@ -11,7 +11,7 @@ export default function Logout() {
   }
 
   return (
-    <button type="button" onClick={handleLogout}>
+    <button className="app-button" type="button" onClick={handleLogout}>
       Log out
     </button>
   );
