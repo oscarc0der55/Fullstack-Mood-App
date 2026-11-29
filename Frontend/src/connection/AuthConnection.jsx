@@ -13,7 +13,7 @@ export async function loginWithCookie(email, password) {
 }
 
 export async function getCurrentUser() {
-    const response = await api.get('/manage/info');
+    const response = await api.get('/api/user/me');
     return response.data;
 }
 
