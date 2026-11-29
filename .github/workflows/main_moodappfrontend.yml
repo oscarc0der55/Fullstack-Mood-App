@@ -8,7 +8,8 @@ on:
     branches:
       - 'main'
     paths:
-      - ./Frontend
+      - ./Frontend/**
+      - .github/workflows/main_moodappfrontend.yml
   workflow_dispatch:
 
 jobs:
