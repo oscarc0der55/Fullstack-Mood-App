@@ -24,11 +24,14 @@ export default function Login() {
 
     return (
         <main className="login-page">
-            <form className="login-form" onSubmit={handleSubmit}>
-                <input type ="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
-                <input type ="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
-                <button className="app-button login-form__button" type="submit">Login</button>
-            </form>
+            <div className="login-content">
+                <h1>Fullstack Mood App</h1>
+                <form className="login-form" onSubmit={handleSubmit}>
+                    <input type ="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
+                    <input type ="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
+                    <button className="app-button login-form__button" type="submit">Login</button>
+                </form>
+            </div>
         </main>
     )
 }
