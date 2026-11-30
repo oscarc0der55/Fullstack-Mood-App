@@ -23,6 +23,10 @@ namespace MoodAppBE.Controllers
         public async Task<IActionResult> GetCurrentUser()
         {
             var user = await userManager.GetUserAsync(User);
+
+            if (user == null)
+                return Unauthorized();
+
             var roles = await userManager.GetRolesAsync(user);
 
             return Ok(new

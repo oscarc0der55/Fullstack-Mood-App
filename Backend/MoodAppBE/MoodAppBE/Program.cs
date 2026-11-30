@@ -28,14 +28,13 @@ namespace MoodAppBE
                     options.User.RequireUniqueEmail = true;
                 }).AddRoles<IdentityRole<int>>().AddEntityFrameworkStores<MoodAppDBContext>();
 
-            if (builder.Environment.IsDevelopment())
+            builder.Services.ConfigureApplicationCookie(options =>
             {
-                builder.Services.ConfigureApplicationCookie(options =>
-                {
-                    options.Cookie.SameSite = SameSiteMode.None;
-                    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-                });
-            }
+                options.Cookie.SameSite = SameSiteMode.None;
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                options.Cookie.HttpOnly = true;
+            });
+
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
